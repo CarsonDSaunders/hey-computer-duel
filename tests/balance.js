@@ -1,0 +1,8 @@
+/* Computer v computer, thousands of rounds. node tests/balance.js levels|cast [matches] */
+const fs=require('fs'),vm=require('vm'),path=require('path'),R=path.join(__dirname,'..');
+const c=vm.createContext({console,Math});vm.runInContext(fs.readFileSync(R+'/engine.js','utf8')+fs.readFileSync(R+'/ai.js','utf8')+';this.DUEL=DUEL;this.BOT=BOT',c);const{DUEL,BOT}=c;
+function match(la,lb,fa,fb){const D=DUEL.create({fighters:[fa,fb]}),b=[BOT.create(D,0,la),BOT.create(D,1,lb)],n={};let t=0,r=0;while(D.S.phase!='over'&&t<1500){b.forEach(x=>x.tick(1/60));D.tick(1/60);t+=1/60;for(const e of D.drain()){const k=e.k=='cast'||e.k=='wall'?e.k+':'+e.m:e.k=='hit'?(e.ty!='S'||e.last?'land:'+e.m:''):e.k=='ko'?'ko:'+e.why:e.k;if(k)n[k]=(n[k]||0)+1;if(e.k=='ko')r++}}return{w:D.S.phase=='over'?D.S.winner:-1,t,r,n}}
+const N=+process.argv[3]||60,F=['juno','bea','max','nari'];
+if(process.argv[2]=='levels')for(const[a,b]of[['chill','chill'],['sharp','sharp'],['fierce','fierce'],['chill','sharp'],['sharp','fierce'],['chill','fierce']]){let w=0,t=0,r=0,bad=0;const n={};for(let i=0;i<N;i++){const m=match(a,b,F[i%4],F[(i>>2)%4]);if(m.w<0)bad++;w+=m.w==0;t+=m.t;r+=m.r;for(const k in m.n)n[k]=(n[k]||0)+m.n[k]}
+ console.log(`${a} v ${b}: left ${(100*w/N).toFixed()}%, round ${(t/r).toFixed()}s, unfinished ${bad}`);if(a==b)console.log('  ',Object.entries(n).filter(([k])=>/cast|land|wall:|ko|block|bounce|typo|miss|clash/.test(k)).map(([k,v])=>k+' '+(v/N).toFixed(1)).join(', '))}
+else{for(const a of process.argv[4]?[process.argv[4]]:F){let s=a+': ';for(const b of F)if(a!=b){let w=0;for(let i=0;i<N;i++){const f=i%2,m=f?match('sharp','sharp',b,a):match('sharp','sharp',a,b);w+=m.w==(f?1:0)}s+=`v ${b} ${(100*w/N).toFixed()}%  `}console.log(s)}}

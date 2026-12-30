@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hey Computer Duel</title>
+<meta name="claude:search" content="A 3D anime-style fighting game played with two-handed finger signs, in the world of Hey Computer. Two duelists enter short arrow sequences to send silly programs at each other, such as costume swaps, pop-up storms and Trojan gifts, and raise matching firewalls to stop them. Play against the computer at three levels, two players on one keyboard or phone, or two devices with the page open. Includes guided training. Similar to a one-on-one fighting game or a spell duel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="c" aria-label="The duel, drawn in 3D"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="hud" hidden>
+ <div class="plate" id="pl0"></div><div id="mid"><div id="clock"></div><div id="rnd"></div></div><div class="plate" id="pl1"></div>
+ <div id="world" aria-hidden="true"><div class="bub" id="bub0"></div><div class="bub" id="bub1"></div><div class="hs" id="hs0"><canvas width="338" height="260"></canvas><b></b></div><div class="hs" id="hs1"><canvas width="338" height="260"></canvas><b></b></div><div class="seq" id="seq0"></div><div class="seq" id="seq1"></div><div class="call" id="call0"></div><div class="call" id="call1"></div></div>
+ <div id="big" aria-hidden="true"></div>
+ <div id="coach" hidden><p id="ctext"></p><div id="ckeys"></div><button id="cskip" type="button">Skip training</button></div>
+ <div id="tip" hidden></div>
+ <div id="dock"><p id="keys"></p><div id="books"><ul class="book" id="book0" aria-label="Your codes"></ul><ul class="book" id="book1" aria-label="Player 2 codes"></ul></div><div id="pads"><div class="pad" id="pad0"></div><div class="pad" id="pad1"></div></div></div>
+ <button id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+</div>
+
+<main id="title" class="screen"><h1><span>Hey Computer</span> <b>Duel</b></h1><p>Two remotes. Two stubborn people. Enter the signs to reprogram your rival, and raise the right firewall before they reprogram you.</p>
+ <nav class="menu"><button type="button" data-do="cpu">Fight the computer</button><button type="button" data-do="local">Two players, one screen</button><button type="button" data-do="net">Two devices</button><button type="button" data-do="train">Training</button><button type="button" data-do="how" class="sm">How it works</button><button type="button" data-do="opts" class="sm">Options</button></nav></main>
+
+<section id="pick" class="screen" hidden aria-labelledby="pickh"><h2 id="pickh">Choose your duelists</h2><div class="side" id="ps0"></div><div class="side" id="ps1"></div>
+ <div id="pickbar"><div id="levels" role="group" aria-label="Difficulty"></div><button type="button" id="fight" class="go">Fight</button><button type="button" class="sm" data-do="title">Back</button></div></section>
+
+<section id="net" class="screen sheet" hidden aria-labelledby="neth"><h2 id="neth">Two devices</h2><p id="netmsg"></p><div id="netwho"></div><div id="netlist"></div><div class="row"><button type="button" id="nethost" class="go">Open a duel</button><claude-share></claude-share><button type="button" class="sm" data-do="title">Back</button></div></section>
+
+<section id="how" class="screen sheet" hidden aria-labelledby="howh"><h2 id="howh">How it works</h2>
+ <p>Every arrow is a hand sign. A few signs in a row make a code, and the last sign fires it. Take your rival’s self-control to zero to win a round. First to two rounds wins.</p>
+ <div id="signs"></div>
+ <h3>Match the color to block</h3><div id="chart"></div>
+ <h3>Good to know</h3><ul class="tips"><li><b>Sending switches your firewall off.</b> You can’t hide and attack at once.</li><li><b>Read their hands.</b> The first sign shows what kind of program is coming. A Trojan dresses up as a Force program for the first half of its trip.</li><li><b>Two of the same kind cancel out</b> when they meet in the middle.</li><li><b>Take it back.</b> Clear a half-finished code to bluff.</li><li><b>Say please</b> and a Password Gate opens for your next program.</li><li><b>Flow</b> fills when you hit or block. When it’s full, Total Makeover is ready. It needs all three firewalls, one after another.</li><li><b>A wrong code</b> is a syntax error. You lose half a second.</li></ul>
+ <h3>Controls</h3><dl id="ctl"></dl><div class="row"><button type="button" class="go" data-do="train">Try training</button><button type="button" class="sm" data-do="back">Back</button></div></section>
+
+<section id="opts" class="screen sheet" hidden aria-labelledby="optsh"><h2 id="optsh">Options</h2>
+ <label>Music<input type="range" id="o-music" min="0" max="100" step="5"></label><label>Sounds<input type="range" id="o-sound" min="0" max="100" step="5"></label>
+ <label>Firewall tips<select id="o-tips"><option value="auto">On Chill only</option><option value="on">Always</option><option value="off">Never</option></select></label>
+ <label>Rounds to win<select id="o-need"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+ <label>On-screen buttons<select id="o-pads"><option value="auto">On touch screens</option><option value="on">Always</option></select></label>
+ <label>Picture quality<select id="o-gfx"><option value="high">High</option><option value="mid">Medium</option><option value="low">Low</option></select></label>
+ <label class="chk"><input type="checkbox" id="o-flash">Impact flashes</label><label class="chk"><input type="checkbox" id="o-calm">Reduce motion</label>
+ <div class="row"><button type="button" class="go" data-do="back">Done</button></div></section>
+
+<section id="paused" class="screen sheet slim" hidden aria-labelledby="pauseh"><h2 id="pauseh">Paused</h2><nav class="menu"><button type="button" data-do="resume">Keep fighting</button><button type="button" data-do="how" class="sm">How it works</button><button type="button" data-do="opts" class="sm">Options</button><button type="button" data-do="quit" class="sm">Leave the duel</button></nav></section>
+
+<section id="over" class="screen" hidden aria-labelledby="overh"><h2 id="overh"></h2><p id="overp"></p><div class="row"><button type="button" class="go" id="again">Rematch</button><button type="button" class="sm" id="change">Change duelists</button><button type="button" class="sm" data-do="quit">Main menu</button></div></section>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="words.js"></script><script src="engine.js"></script><script src="ai.js"></script><script src="gfx.js"></script><script src="faces.js"></script><script src="arena.js"></script><script src="fighters.js"></script><script src="sound.js"></script><script src="stage.js"></script><script src="net.js"></script><script src="main.js"></script>
+</body></html>
