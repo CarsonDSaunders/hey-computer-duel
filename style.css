@@ -70,3 +70,7 @@ h1 span{display:block;font-size:clamp(34px,min(5.4vw,7.6vh),66px);color:var(--pa
 .calm *{animation-duration:.01s!important;transition:none!important}.calm #big.on{animation:none;opacity:1}
 
 @media(max-width:900px){.hs{width:92px}.hs canvas{border-width:3px;outline-width:2px;outline-offset:-5px}.hs b{font-size:18px;-webkit-text-stroke-width:5px;bottom:-6px}#signs{gap:6px}#signs figcaption{font-size:15px;gap:4px}}
+/* join by code */
+#netcode,#netjoin{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}#codeb{font:400 clamp(54px,15vw,92px)/1 "Black Han Sans","Arial Black",sans-serif;letter-spacing:.06em;color:var(--ink);background:var(--paper);padding:14px 22px 6px;-webkit-user-select:text;user-select:text}#codelink{flex-basis:100%;margin:0;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.sheet #netjoin label{display:block;min-height:0}#joinc{-webkit-user-select:text;user-select:text;width:190px;min-height:56px;padding:6px 14px;border:0;background:var(--paper);color:var(--ink);font-size:30px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}#joinc::placeholder{color:#8d7fa8}
+.sheet #netnote{font-size:15px;color:#cdbfe6;margin-top:22px}

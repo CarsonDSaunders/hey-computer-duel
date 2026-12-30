@@ -24,7 +24,7 @@
 <section id="pick" class="screen" hidden aria-labelledby="pickh"><h2 id="pickh">Choose your duelists</h2><div class="side" id="ps0"></div><div class="side" id="ps1"></div>
  <div id="pickbar"><div id="levels" role="group" aria-label="Difficulty"></div><button type="button" id="fight" class="go">Fight</button><button type="button" class="sm" data-do="title">Back</button></div></section>
 
-<section id="net" class="screen sheet" hidden aria-labelledby="neth"><h2 id="neth">Two devices</h2><p id="netmsg"></p><div id="netwho"></div><div id="netlist"></div><div class="row"><button type="button" id="nethost" class="go">Open a duel</button><claude-share></claude-share><button type="button" class="sm" data-do="title">Back</button></div></section>
+<section id="net" class="screen sheet" hidden aria-labelledby="neth"><h2 id="neth">Two devices</h2><p id="netmsg"></p><div id="netwho"></div><div id="netcode" hidden><b id="codeb"></b><button type="button" class="go" id="codecopy">Copy link</button><p id="codelink" hidden></p></div><form id="netjoin" hidden><label for="joinc">Join code</label><input type="text" id="joinc" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M2Q"><button type="submit" id="joinb" class="go">Join</button></form><div id="netlist"></div><div class="row"><button type="button" id="nethost" class="go">Open a duel</button><claude-share></claude-share><button type="button" class="sm" data-do="title">Back</button></div><p id="netnote" hidden>Play with people you know. To connect you directly, each device can see the other’s IP address. A free service, PeerJS, introduces you, and may carry the match if your networks can’t link directly. Nothing is saved.</p></section>
 
 <section id="how" class="screen sheet" hidden aria-labelledby="howh"><h2 id="howh">How it works</h2>
  <p>Every arrow is a hand sign. A few signs in a row make a code, and the last sign fires it. Take your rival’s self-control to zero to win a round. First to two rounds wins.</p>
@@ -46,5 +46,5 @@
 
 <section id="over" class="screen" hidden aria-labelledby="overh"><h2 id="overh"></h2><p id="overp"></p><div class="row"><button type="button" class="go" id="again">Rematch</button><button type="button" class="sm" id="change">Change duelists</button><button type="button" class="sm" data-do="quit">Main menu</button></div></section>
 <div id="live" class="sr" aria-live="polite"></div>
-<script src="words.js"></script><script src="engine.js"></script><script src="ai.js"></script><script src="gfx.js"></script><script src="faces.js"></script><script src="arena.js"></script><script src="fighters.js"></script><script src="sound.js"></script><script src="stage.js"></script><script src="net.js"></script><script src="main.js"></script>
+<script src="words.js"></script><script src="engine.js"></script><script src="ai.js"></script><script src="gfx.js"></script><script src="faces.js"></script><script src="arena.js"></script><script src="fighters.js"></script><script src="sound.js"></script><script src="stage.js"></script><script src="rtc.js"></script><script src="net.js"></script><script src="main.js"></script>
 </body></html>

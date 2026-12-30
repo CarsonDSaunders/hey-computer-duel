@@ -10,10 +10,13 @@ No build step. Serve the folder and open it:
 
     python3 -m http.server 8123
 
-Two-device play only works where the page is hosted on claude.ai, so that button is hidden on GitHub Pages.
+## Two devices
+
+One player opens a duel and shares a five-character code or link. The browsers then connect directly (WebRTC) using [PeerJS](https://peerjs.com), whose free server introduces them. Each device can see the other's IP address. If a direct link isn't possible, PeerJS's relay may carry the match. `rtc.js` holds the connection, and PeerJS is included in `vendor/` under its MIT licence. On claude.ai the game uses the page's own live room instead.
 
 ## Tests
 
     node tests/rules.test.js            # every program against every firewall
     node tests/balance.js levels 60     # computer v computer
     node tests/play.js                  # full matches in a browser (needs Playwright, and the folder served on 8123)
+    node tests/online.js                # two browsers over a real direct link (also needs `peer` from npm)

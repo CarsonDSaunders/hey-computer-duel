@@ -15,7 +15,8 @@ const AUTO=o=>{const R=render,A=signArt;window.render=()=>{};window.signArt=i=>{
 const start=(p,m)=>p.evaluate(m=>{document.querySelector(`[data-do=${m}]`).click();if(m!='train'&&m!='net')document.getElementById('fight').click()},m),done=(p,t=55000)=>p.waitForFunction(()=>__duel.screen=='over',null,{timeout:t,polling:100});
 const res=p=>p.evaluate(()=>({title:document.getElementById('overh').textContent,line:document.getElementById('overp').textContent,round:__duel.D.S.round,signs:log.signs,hits:log.hits,hitsWithoutReason:log.noWhy}));
 const dk={viewport:{width:1100,height:640}},ph=devices['iPhone 13'];
-(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let bad=0;
+module.exports={AUTO,done,res,start};
+if(require.main===module)(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let bad=0;
 const open=async(c,o)=>{const p=await c.newPage();p.on('pageerror',e=>{bad++;console.log('PAGE ERROR',e.message)});await p.addInitScript(PREP,o);await p.goto(URL);await p.waitForFunction(()=>window.__duel);await p.evaluate(AUTO,o);return p};
 const solo=(m,ctx,o={},lv)=>async()=>{const c=await b.newContext(ctx),p=await open(c,{fast:1,...o});if(lv)await p.evaluate(l=>{__duel.O.lv=l},lv);await start(p,m);await done(p);const a=await res(p);await p.click('#again');await p.waitForFunction(()=>__duel.D.S.phase=='fight'&&!__duel.screen);const s=await p.evaluate(()=>[__duel.D.S.P.map(p=>p.wins),__duel.D.S.round]);await done(p);const z=await res(p);await c.close();return{first:a,afterRematch:JSON.stringify(s),second:z.title}};
 const J={keysChill:solo('cpu',dk,{},'chill'),keysSharp:solo('cpu',dk,{},'sharp'),keysFierce:solo('cpu',dk,{},'fierce'),twoKeyboard:solo('local',dk,{lv:'sharp'}),phoneSolo:solo('cpu',ph,{touch:1},'sharp'),phoneTwo:solo('local',ph,{touch:1,lv:'sharp'}),
